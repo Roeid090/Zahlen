@@ -1,3 +1,13 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0e1115">
+<style>body{margin:0}[hidden]{display:none!important}</style>
 <title>Zahlen hören</title>
 <meta name="claude:search" content="A German number listening drill. The page speaks a random German number aloud and you type the digits on an on-screen keypad, then it checks your answer and shows the number written out in German. Styled like a split-flap station departure board with a red play button. Also known as a Zahlen Diktat, number dictation or listening trainer.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -18,7 +28,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:1080px;margin:0 auto;padding-block:20px 32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;margin-bottom:18px}
 h1{font:700 clamp(32px,6vw,46px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:-.02em;margin:0}
 .sub{margin:4px 0 0;color:var(--muted)}
@@ -74,8 +84,10 @@ select{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border-radius:
 .misses .w{color:var(--muted);overflow-wrap:anywhere}
 .misses .t{font-size:14px;color:var(--muted);white-space:nowrap}
 .empty{color:var(--muted);font-size:14px}
+@media(max-width:600px){header{align-items:center;flex-wrap:nowrap;margin-bottom:12px}h1{font-size:30px}.sub{display:none}.stats{gap:14px}.stat b{font-size:22px}.stat span{font-size:12px}.grid{gap:12px}.board{padding:14px 12px 12px}.rail{margin-bottom:10px}.word{margin-top:10px;font-size:20px}.play{margin-top:10px}.btn{min-height:50px}.key{min-height:60px;font-size:30px}.panel{margin-top:12px}}
 </style>
-
+</head>
+<body>
 <div class="wrap">
   <header>
     <div>
@@ -273,3 +285,6 @@ document.addEventListener('keydown',e=>{
 drawFlaps('');drawStats();drawRanges();drawMisses();drawPad();
 }
 </script>
+
+</body>
+</html>
